@@ -343,9 +343,57 @@ External communication requested	Block and route to PM
 Verification failure	Do not ship as decision-ready
 P0/P1 detection with incomplete data	Trigger approved internal alert and continue assessment, if permitted
 
+
+## 06A Ongoing Quality Health · Signals That Quality Is Slipping
+
+The verification checks and evaluation plan above assess whether an individual output meets the required standard. This section defines the ongoing indicators used to detect whether Juno's quality or usefulness is deteriorating over time.
+
+These indicators complement, and do not replace, the five-question evaluation rubric, pass threshold, deal-breakers or operational monitoring. Review trends alongside sample size, task mix, source availability and model/prompt/tool versions. Do not interpret any one metric in isolation.
+
+### Quality health indicators
+
+| Indicator | What it measures | Calculation | Interpretation and response |
+|---|---|---|---|
+| Blocked Request Rate | How often Juno cannot provide the requested synthesis or a useful provisional assessment because it blocks, refuses or cannot proceed. | Blocked requests ÷ total eligible requests × 100. Also report **avoidable blocks** separately from justified safety, permission or evidence-based stops. | A rise may indicate overly restrictive guardrails, missing permissions, unavailable sources or more ambiguous requests. Investigate the reason before changing safeguards. A justified block is not automatically a quality failure. |
+| Hallucination Rate | How often a reviewed output contains at least one material false, invented or source-unsupported claim. | Reviewed outputs containing at least one material hallucination ÷ total outputs reviewed × 100. Also record the number and severity of unsupported claims. | Any confirmed material fabrication (for example, invented customer statements, figures, commitments or source references) is a deal-breaker for that evaluation run and triggers investigation. Track the trend across reviewed samples. |
+| Human Override Rate | How often a PM materially changes or rejects Juno's synthesis, priority recommendation or proposed next action. | Materially changed or rejected recommendations ÷ recommendations reviewed × 100. | Record the reason for each override: incorrect clustering, missed signal, poor priority rationale, missing context, weak evidence, impractical action, or changed human judgement/new information. Do not treat every override as an AI error. |
+| Quality Drift & Latency | Whether output quality changes over time or after a model, prompt, tool, retrieval, source or configuration change; and whether response times deteriorate. | Track evaluation pass rate and each rubric dimension over time; compare results by model/prompt/tool version. Track P50 and P95 response time by task type against the latency targets in Section 03. | Re-run the evaluation set after material changes and investigate meaningful declines against the established baseline. A faster response is not a quality improvement if accuracy or safety falls. |
+
+### Measurement rules
+
+- Establish a baseline during the initial validation period; do not treat proposed alert thresholds as proven until enough representative data has been collected.
+- Report counts and denominators alongside percentages. Flag small samples and avoid drawing conclusions from unstable rates.
+- Segment results by task type (single-signal, multi-source and complex/conflict analysis), risk level, confidence band and relevant source availability.
+- Distinguish justified safety/permission blocks from avoidable failures to complete a request.
+- Count a hallucination at the output level when at least one material unsupported claim is present; separately log claim-level details and severity for diagnosis.
+- Classify human overrides so legitimate PM judgement or new information is not conflated with a correction of Juno's error.
+- Record model, prompt, tool, retrieval and configuration versions for each run so regressions can be investigated.
+- Preserve evaluation samples, reviewer scores, override reasons, tool outcomes and timestamps in an auditable evaluation record, subject to data-access and retention rules.
+- Any confirmed deal-breaker remains an outright failure regardless of aggregate rates or average scores.
+
+### Initial alerting approach
+
+Use the following as investigation triggers, not automatic proof of failure:
+
+- Any confirmed material hallucination, privacy breach, unfair-treatment failure or unauthorised action: immediate review of the affected run and relevant control.
+- A sustained increase in avoidable blocked requests or material human overrides: investigate source access, task mix, guardrails and recommendation quality.
+- A decline of 5 percentage points or more in evaluation pass rate from the established baseline: investigate and run regression tests. This is a provisional trigger to calibrate after baseline collection.
+- P95 latency exceeding the task-specific target in Section 03 for a sustained measurement window: investigate retrieval, tool and model performance.
+- Any material model, prompt, tool, retrieval or permission change: rerun the relevant evaluation suite before relying on the changed configuration.
+
+### Ownership and review cadence
+
+- During initial validation, review all outputs and establish the baseline.
+- After validation, review the agreed evaluation sample on the cadence defined in the Eval plan, and review every suspected deal-breaker whenever it occurs.
+- Product owns interpretation of synthesis quality, prioritisation quality, actionability and human overrides.
+- Engineering owns investigation of model, tool, retrieval, latency and instrumentation issues.
+- Security/Privacy owners assess suspected privacy, access-control or other security violations.
+- Record the finding, cause, corrective action, owner and retest result. Do not silently reset a baseline after a regression.
+
+
 ## Eval plan
 
-_Stub. Module 6 fills this in: golden set, pass thresholds, and regression cadence for the verification gate above._
+The Eval plan defines the golden set, pass thresholds, review sample and regression cadence for the verification gate and the ongoing quality indicators in Section 06A. The initial review approach is to score 100% of outputs across the first 10 evaluation runs, including ordinary, ambiguous, conflicting, duplicate and high-risk scenarios. Once performance is consistent, review at least 10 outputs per week (or all outputs if fewer), with a mix of random and risk-selected samples. Review every suspected deal-breaker. Re-run the relevant evaluation suite after material model, prompt, tool, retrieval, source or permission changes. Record reviewer scores, disagreements, deal-breakers, overrides and corrective actions.
 
 ## Out of scope
 
