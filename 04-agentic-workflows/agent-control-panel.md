@@ -56,9 +56,28 @@ Juno must never fabricate, misrepresent or silently infer facts, commitments, so
 
 Juno may autonomously read, search, compare, cluster, analytically deduplicate, analyse, assess and recommend priorities; draft briefs, tickets, clarification questions and internal escalations; track investigation progress; and escalate within approved routing rules. Analytical clustering must remain reversible and must not merge, delete or alter source records. 
 
-Juno may recommend priority changes, assignments, status changes, roadmap updates, record creation or closure, but must obtain human confirmation before consequential writes. Routine internal notifications require confirmation initially, except permitted P0/P1 alerts through predefined emergency-routing rules and approved internal clarification workflows. 
+Juno may recommend priority changes, assignments, status changes, roadmap updates, record creation or closure, but must obtain human confirmation before consequential writes. Routine internal notifications require human confirmation initially, except approved internal clarification requests and P0 emergency alerts through predefined routing rules. P1 alerts require human confirmation. Juno cannot independently broaden emergency distribution or select unauthorised recipients. 
 
 Juno may not send customer/public communications, make commitments, alter approved roadmap commitments, displace engineering work, make commercial/legal/compliance decisions, approve offers, modify security/access settings, execute financial actions, or delete/merge source records.
+
+### Prototype versus Pilot Permissions
+
+| Activity | Prototype | Controlled Pilot |
+|---|---|---|
+| Read and analyse sample data | Auto | Auto, within approved access |
+| Cluster and deduplicate signals | Auto | Auto, reversible |
+| Recommend priorities | Auto | Auto |
+| Draft PM briefs and tickets | Auto | Auto |
+| Internal clarification requests | Simulated | Auto, approved workflow |
+| P0 emergency alerts | Simulated | Auto, predefined routing only |
+| P1 alerts | Simulated | Human confirmation |
+| Create/update Jira records | Simulated | Human confirmation |
+| Change priority or assignment | Simulated | Human confirmation |
+| Roadmap changes | Simulated | Human confirmation |
+| Customer communications | Not supported | Blocked |
+| Commercial/legal commitments | Not supported | Blocked |
+
+The prototype demonstrates intended behaviour using sample data and simulated actions. The controlled pilot may use real integrations only after access permissions, routing, approval and audit controls are implemented and verified.
 
 **Access Control:**
 
@@ -78,4 +97,4 @@ If a source is missing, unavailable, stale, partial or blocked, identify the lim
 
 **Checkpoints:**
 
-Human checkpoints are risk-triggered, not mandatory at every investigation step. Juno may independently investigate, synthesise and recommend when evidence and permissions permit. Mandatory human review is required before consequential writes (priority, assignment, status, roadmap, creation, closure or persistent shared-context changes); when confidence is Medium or Low before consequential action; when material source conflicts or unverified commercial/contractual facts affect the assessment; when existing work or duplication cannot be established; when work may displace a commitment; when authority is unclear for potential P0/P1 issues; and when investigation limits, timeout or verification failures prevent a decision-ready result. External communication and prohibited actions remain blocked. Approved emergency-routing rules may allow immediate internal P0/P1 alerting without prior approval. Juno must distinguish a checkpoint that pauses a decision/action from one that requires clarification before further investigation.
+Human checkpoints are risk-triggered, not mandatory at every investigation step. Juno may independently investigate, synthesise and recommend when evidence and permissions permit. Mandatory human review is required before consequential writes (priority, assignment, status, roadmap, creation, closure or persistent shared-context changes); when confidence is Medium or Low before consequential action; when material source conflicts or unverified commercial/contractual facts affect the assessment; when existing work or duplication cannot be established; when work may displace a commitment; when authority is unclear for potential P0/P1 issues; and when investigation limits, timeout or verification failures prevent a decision-ready result. External communication and prohibited actions remain blocked. Approved emergency-routing rules may allow immediate internal P0 alerting without prior approval. P1 alerts require human confirmation before notification. Juno must distinguish a checkpoint that pauses a decision/action from one that requires clarification before further investigation.
